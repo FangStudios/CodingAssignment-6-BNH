@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- AUTHOR METAGTAG REQUIRED (exactly as specified) -->
+    <meta name="author" content="[Your Name]">
+    <title>LastNameF-CA6-JS1-BIO - Game</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+        background: linear-gradient(180deg, #f7fbff 0%, #eaf2ff 100%);
+        color: #0b2545;
+      }
+      header { margin-bottom: 1rem; }
+      .result-card {
+        border-radius: 8px;
+        box-shadow: 0 6px 18px rgba(11,37,69,0.08);
+        padding: 1rem;
+        background: white;
+        max-width: 720px;
+      }
+      .label { font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Simple Turn-Based Choice Game (BIO)</h1>
+      <p>Follow the prompts to play this basic input/output prototype.</p>
+    </header>
+
+    <!-- place to print the personalized game result to the page -->
+    <section class="result-card">
+      <p id="gameIntro">Replace this content with the greeting and results</p>
+      <p id="playerChoice">Replace this content with the player's choice</p>
+      <p id="computerChoice">Replace this content with the computer's choice</p>
+      <p id="finalMessage">Replace this content with the final concatenated message</p>
+    </section>
+
+    <!-- All JavaScript below -->
+    <script>
+      // 1) Welcome the player
+      let playerName = prompt('Welcome to the game! Please enter your name:');
+
+      // 2) Greet the player
+      alert(`Hello, ${playerName}! Let\'s begin the game.`);
+
+      // 3) Prompt the player’s choice with case-insensitive validation
+      const validChoices = ['Bear', 'Ninja', 'Hunter'];
+      let playerSelection = prompt('Please enter your choice: Bear, Ninja, or Hunter');
+
+      // Keep asking until input matches one of the valid choices (case-insensitive)
+      while (!validChoices.map(choice => choice.toLowerCase()).includes(playerSelection?.toLowerCase())) {
+        playerSelection = prompt('Invalid choice. Please enter exactly: Bear, Ninja, or Hunter');
+      }
+
+      // Normalize to proper capitalization
+      playerSelection = playerSelection.charAt(0).toUpperCase() + playerSelection.slice(1).toLowerCase();
+
+      // 4) Computer randomly selects one choice
+      const computerSelection = validChoices[Math.floor(Math.random() * validChoices.length)];
+
+      // 5) Build messages
+      let messageUsingPlus = 'Player: ' + playerName + ' chose ' + playerSelection + '.';
+      let messageUsingTemplate = `Computer: ${computerSelection} is the opponent.`;
+      let finalConcatenatedMessage = `${playerName}, ${playerSelection} vs ${computerSelection} - Let\'s see how it goes!`;
+
+      // 6) Output results to page
+      document.getElementById('gameIntro').innerHTML = 'Welcome, ' + playerName + '!';
+      document.getElementById('playerChoice').innerHTML = messageUsingPlus;
+      document.getElementById('computerChoice').innerHTML = messageUsingTemplate;
+      document.getElementById('finalMessage').innerHTML = finalConcatenatedMessage;
+
+      // Also output to console
+      console.log('--- Game Output (console.log) ---');
+      console.log(messageUsingPlus);
+      console.log(messageUsingTemplate);
+      console.log(finalConcatenatedMessage);
+      console.log('Computer (random) = ' + computerSelection);
+    </script>
+  </body>
+</html>
